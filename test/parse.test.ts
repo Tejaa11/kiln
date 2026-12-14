@@ -82,6 +82,22 @@ test('operation ids that are reserved only in strict mode, as every ES module is
   );
 });
 
+test('operation ids that collide after escaping a reserved word get distinct names', () => {
+  const responses = { 204: { description: 'ok' } };
+  const paths = {
+    '/a': { get: { operationId: 'package', responses } },
+    '/b': { get: { operationId: 'package_', responses } },
+  };
+  const model = parseSpec({ openapi: '3.1.0', info: { title: 't', version: '1' }, paths });
+  assert.deepEqual(
+    model.operations.map((op) => [op.path, op.id]),
+    [
+      ['/a', 'package_'],
+      ['/b', 'package_2'],
+    ],
+  );
+});
+
 test('OpenAPI 3.1: type arrays, null in anyOf, const and multi-type unions', () => {
   const model = minimal({
     A: { type: ['string', 'null'] },
