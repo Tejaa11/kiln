@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkCommitMessage } from '../scripts/commit-message.ts';
+import { checkCommitMessage, fromWobblies } from '../scripts/commit-message.ts';
 
 const accepted = [
   'feat: add a mock fetch generator',
@@ -65,4 +65,15 @@ test('ignores the comments and the diff git puts in the message file', () => {
   ].join('\n');
   assert.deepEqual(checkCommitMessage(file), []);
   assert.match(checkCommitMessage('# only a comment\n')[0]!, /is empty/);
+});
+
+test('knows the commits wobbli.es writes by their author', () => {
+  assert.equal(fromWobblies('295203679+lord-wobblie[bot]@users.noreply.github.com'), true);
+  for (const email of [
+    'drfarr@users.noreply.github.com',
+    '49699333+dependabot[bot]@users.noreply.github.com',
+    'lord-wobblie[bot]@example.com',
+  ]) {
+    assert.equal(fromWobblies(email), false, email);
+  }
 });
