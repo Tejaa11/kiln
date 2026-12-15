@@ -255,6 +255,7 @@ A regeneration prints the same changelog of API changes. Finding the call sites 
 | `kiln generate`                           | Generate, then report API changes since the last run.                                  |
 | `kiln generate --check`                   | Write nothing; exit 1 if the output is stale. For CI.                                  |
 | `kiln diff old.yaml new.yaml [--src dir]` | Compare two specs, named and filtered by the config's `transform`; exit 1 if breaking. |
+| `kiln diff old.yaml new.yaml --json`      | The same comparison as JSON: `changes`, plus `callSites` when `--src` is given.        |
 
 ## Config
 
