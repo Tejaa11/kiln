@@ -6,6 +6,7 @@ on:
     paths:
       - "site/**"
       - "src/**"
+      - "package.json"
       - "package-lock.json"
       - ".github/workflows/site.yml"
   workflow_dispatch:
