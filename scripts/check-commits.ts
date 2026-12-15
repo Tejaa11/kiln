@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { checkCommitMessage } from './commit-message.ts';
+import { checkCommitMessage, fromWobblies } from './commit-message.ts';
 
 const help = 'See "Commit messages" in README.md.';
 
@@ -21,6 +21,9 @@ if (args[0] === '--range' && args[1] && args.length === 2) {
   const commits = git('rev-list', '--no-merges', '--reverse', args[1]).split('\n').filter(Boolean);
   let failed = 0;
   for (const commit of commits) {
+    if (fromWobblies(git('show', '--no-patch', '--format=%ae', commit))) {
+      continue;
+    }
     const message = git('show', '--no-patch', '--format=%B', commit);
     const problems = checkCommitMessage(message);
     if (problems.length === 0) {

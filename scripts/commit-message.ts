@@ -8,6 +8,18 @@ const generated = /^(Merge |Revert "|(fixup|squash|amend)! )/;
 
 const scissors = /^# -+ >8 -+$/;
 
+const wobblies = /^\d+\+lord-wobblie\[bot\]@users\.noreply\.github\.com$/;
+
+/**
+ * Tells whether a commit was written by the wobbli.es GitHub App.
+ *
+ * @param authorEmail - The commit's author email, as `git show --format=%ae` prints it.
+ * @returns True for the app's `lord-wobblie[bot]` noreply address.
+ */
+export function fromWobblies(authorEmail: string): boolean {
+  return wobblies.test(authorEmail.trim());
+}
+
 function strip(message: string): string[] {
   const lines = message.split(/\r?\n/);
   const cut = lines.findIndex((line) => scissors.test(line));

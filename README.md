@@ -404,7 +404,7 @@ type(scope)!: subject
 
 For example, `fix(mocks): answer 404 outside the base URL`, or `chore(release): 0.2.0` for a version bump.
 
-`npm install` turns on a `commit-msg` hook that rejects any other message, and CI checks every commit in a pull request. Merge and revert commits that git writes are let through. To check a branch by hand:
+`npm install` turns on a `commit-msg` hook that rejects any other message, and CI checks every commit in a pull request. Merge and revert commits that git writes are let through, and so are commits by the wobbli.es app (`lord-wobblie[bot]`), whose messages we do not control. To check a branch by hand:
 
 ```bash
 node scripts/check-commits.ts --range origin/main..HEAD
